@@ -31,5 +31,7 @@
   {"name": "Project Management", "domain": "Behavioural", "description": "Planning and delivering statistical programmes on time."},
   {"name": "Ethics", "domain": "Behavioural", "description": "UN Fundamental Principles of Official Statistics and professional ethics."},
   {"name": "Decision Making", "domain": "Behavioural", "description": "Evidence-based decisions using official statistics."},
-  {"name": "Change Management", "domain": "Behavioural", "description": "Adopting new digital tools and methods in government offices."}
+  {"name": "Change Management", "domain": "Behavioural", "description": "Adopting new digital tools and methods in government offices."},
+  {"name": "Statistics", "domain": "Statistical", "description": "Core statistical inference, estimation, and interpretation for official products."},
+  {"name": "Excel", "domain": "Technical", "description": "Spreadsheet analysis, validation, and reporting used in statistical offices."}
 ]

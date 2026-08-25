@@ -1,24 +1,62 @@
-from pydantic import BaseModel
+import uuid
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.models.course import CourseLevel, CourseProvider, CourseType
 
 
-class CoursePublic(BaseModel):
-    id: str
-    external_id: str
+class CourseCreate(BaseModel):
+    external_id: str | None = None
+    title: str = Field(min_length=2, max_length=300)
+    description: str | None = None
+    provider: CourseProvider
+    course_type: CourseType = CourseType.COURSE
+    level: CourseLevel = CourseLevel.BEGINNER
+    duration_hours: float | None = Field(default=None, ge=0)
+    language: str = "English"
+    department: str | None = None
+    url: str | None = None
+    thumbnail_url: str | None = None
+
+
+class CourseCompetencyOut(BaseModel):
+    competency_id: uuid.UUID
+    competency: str
+    domain: str
+    target_level: int
+    relevance_score: float
+
+
+class CourseResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    external_id: str | None
     title: str
-    description: str
-    provider: str
-    url: str
-    difficulty: str
-    duration_hours: float
-    category: str
-    tags: list[str] = []
-    competencies: list[str] = []
+    description: str | None
+    provider: CourseProvider
+    course_type: CourseType
+    level: CourseLevel
+    duration_hours: float | None
+    language: str
+    department: str | None
+    url: str | None
+    thumbnail_url: str | None
+    is_active: bool
+    competencies: list[CourseCompetencyOut] = []
 
-    model_config = {"from_attributes": True}
+
+class CourseCompetencyCreate(BaseModel):
+    competency_id: uuid.UUID
+    target_level: int = Field(ge=0, le=5)
+    relevance_score: float = Field(default=1.0, ge=0, le=1)
 
 
-class RecommendationItem(BaseModel):
-    course: CoursePublic
-    score: float
-    reason: str
-    matched_gaps: list[str]
+class EnrollmentCreate(BaseModel):
+    course_id: uuid.UUID
+
+
+class EnrollmentUpdate(BaseModel):
+    status: str | None = None
+    progress_percent: float | None = Field(default=None, ge=0, le=100)
+    learning_hours: float | None = Field(default=None, ge=0)

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Statistical Officer",
+    "description": "Frontline official statistics production: surveys, sampling, quality, and core digital skills."
+  },
+  {
+    "name": "Assistant Director",
+    "description": "Supervisory role covering national accounts, SDGs, programme delivery, and team leadership."
+  },
+  {
+    "name": "Data Scientist",
+    "description": "Advanced analytics and machine learning applied to official statistical processes."
+  },
+  {
+    "name": "Data Analyst",
+    "description": "Querying, visualisation, and descriptive analysis of statistical and administrative data."
+  },
+  {
+    "name": "ML Engineer",
+    "description": "Production machine learning, APIs, and cloud deployment for statistical systems."
+  }
+]

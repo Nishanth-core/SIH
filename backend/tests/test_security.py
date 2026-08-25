@@ -1,5 +1,8 @@
+import uuid
+
+from jose import JWTError
+
 from app.core.security import (
-    UserRole,
     create_access_token,
     decode_token,
     hash_password,
@@ -22,9 +25,13 @@ def test_token_hash_is_sha256():
 
 
 def test_access_token_payload():
-    token = create_access_token(subject="11111111-1111-1111-1111-111111111111", role=UserRole.LEARNER.value)
+    user_id = uuid.UUID("11111111-1111-1111-1111-111111111111")
+    token = create_access_token(user_id)
     payload = decode_token(token)
-    assert payload is not None
     assert payload["type"] == "access"
-    assert payload["role"] == "learner"
-    assert decode_token("not-a-token") is None
+    assert payload["sub"] == str(user_id)
+    try:
+        decode_token("not-a-token")
+        raise AssertionError("expected JWTError")
+    except JWTError:
+        pass

@@ -63,6 +63,12 @@ Then:
 pytest
 ```
 
+## Stage 2 — Authentication (done)
+
+Register returns `{ user, tokens }`. Refresh tokens are SHA-256 hashed in `refresh_tokens` and rotated on `/refresh`. Passwords are bcrypt hashes (direct `bcrypt` library; passlib currently breaks on bcrypt 5 / Python 3.14).
+
+Swagger: http://127.0.0.1:8000/docs → **Authorize** → paste the access token.
+
 ## Stage 2 — Authentication
 
 | Method | Path | Auth |
@@ -120,6 +126,37 @@ git commit -m "Add JWT auth with refresh-token rotation."
 git push
 ```
 
+## Stage 3 — Competency / skill-gap engine (done)
+
+Seeded Official Statistics framework (Statistical, Technical, Digital Governance, Behavioural) plus job-role targets.
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/competencies` |
+| GET | `/api/v1/competencies/framework` |
+| POST | `/api/v1/competencies/assess` |
+| GET | `/api/v1/competencies/me` |
+| GET | `/api/v1/competencies/gaps` |
+| GET | `/api/v1/roles` |
+| GET | `/api/v1/roles/{id}` |
+
+Levels are 0–5. Gap = max(0, target − current). Priority: ≥2 high, 1 medium, 0 none.
+
+## Stage 4 — Course catalogue + learning history (done)
+
+Demo catalogue only (iGOT / NSSTA-style records, not live listings). No Cohere/pgvector yet.
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/courses` |
+| GET | `/api/v1/courses/{id}` |
+| POST | `/api/v1/courses/{id}/competencies` |
+| POST | `/api/v1/enrollments` |
+| GET | `/api/v1/enrollments/me` |
+| PATCH | `/api/v1/enrollments/{id}` |
+
+Seed: `python scripts/seed_courses.py` (also runs on API startup). Completing an enrollment sets progress to 100%.
+
 ## Next
 
-Stage 3 — Competency engine (framework, roles, skill-gap calculation).
+Stage 5 — Recommendation engine (skill gaps → ranked courses).
