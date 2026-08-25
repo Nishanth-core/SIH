@@ -1,0 +1,56 @@
+{
+  "Statistical Officer": {
+    "Survey Design": 4,
+    "Sampling": 4,
+    "National Accounts": 3,
+    "Price Statistics": 3,
+    "Labour Statistics": 3,
+    "Data Quality Frameworks": 4,
+    "Python": 4,
+    "SQL": 4,
+    "R": 3,
+    "Data Visualization": 3,
+    "AI/ML": 3,
+    "Data Privacy": 3,
+    "Ethics": 4,
+    "Communication": 3
+  },
+  "Assistant Director": {
+    "Survey Design": 4,
+    "Sampling": 4,
+    "National Accounts": 4,
+    "SDG Indicators": 4,
+    "Metadata Standards": 3,
+    "Python": 3,
+    "SQL": 4,
+    "Project Management": 4,
+    "Leadership": 4,
+    "AI/ML": 3,
+    "Cybersecurity": 3,
+    "Ethics": 4
+  },
+  "Data Scientist": {
+    "Python": 5,
+    "SQL": 4,
+    "AI/ML": 5,
+    "R": 3,
+    "Data Visualization": 4,
+    "Sampling": 3,
+    "Cloud Computing": 3,
+    "APIs": 3
+  },
+  "Data Analyst": {
+    "SQL": 4,
+    "Python": 3,
+    "Data Visualization": 4,
+    "Statistics": 3,
+    "Excel": 3
+  },
+  "ML Engineer": {
+    "Python": 5,
+    "AI/ML": 5,
+    "Cloud Computing": 4,
+    "SQL": 3,
+    "APIs": 4
+  }
+}
