@@ -77,6 +77,9 @@ async def submit(
         percentage=attempt.percentage,
         feedback=attempt.feedback or "",
         details=details,
+        competency_updates=getattr(attempt, "_competency_updates", []),
+        skill_gaps=getattr(attempt, "_skill_gaps", []),
+        recommended_courses=getattr(attempt, "_recommended_courses", []),
     )
 
 
@@ -121,4 +124,7 @@ async def result(
         percentage=attempt.percentage,
         feedback=attempt.feedback or "",
         details=details,
+        competency_updates=getattr(attempt, "_competency_updates", []),
+        skill_gaps=getattr(attempt, "_skill_gaps", []),
+        recommended_courses=getattr(attempt, "_recommended_courses", []),
     )

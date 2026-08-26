@@ -1,3 +1,4 @@
+import math
 from collections import defaultdict
 
 from sqlalchemy import select
@@ -35,6 +36,91 @@ def group_by_domain(items: list[SkillGapItem]) -> dict[str, list[SkillGapItem]]:
     for item in items:
         grouped[item.domain].append(item)
     return dict(grouped)
+
+
+def percentage_to_level(percentage: float) -> int:
+    if percentage <= 0:
+        return 0
+    if percentage < 40:
+        return 1
+    if percentage < 60:
+        return 2
+    if percentage < 80:
+        return 3
+    if percentage < 100:
+        return 4
+    return 5
+
+
+async def update_competencies_from_assessment(
+    db: AsyncSession,
+    user: User,
+    questions: list[dict],
+    answers: list[int],
+) -> list[dict]:
+    competency_results: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "correct": 0})
+
+    for index, question in enumerate(questions):
+        competency_name = str(question.get("competency") or "General Knowledge").strip()
+        if not competency_name:
+            continue
+
+        expected = int(question.get("correct_answer", question.get("correct_option", 0)))
+        submitted = answers[index] if index < len(answers) else -1
+
+        competency_results[competency_name]["total"] += 1
+        if submitted == expected:
+            competency_results[competency_name]["correct"] += 1
+
+    if not competency_results:
+        return []
+
+    competency_rows = (await db.execute(select(Competency))).scalars().all()
+    competency_by_name = {row.name.lower(): row for row in competency_rows}
+    existing_rows = (await db.execute(select(UserCompetency).where(UserCompetency.user_id == user.id))).scalars().all()
+    existing_by_competency = {row.competency_id: row for row in existing_rows}
+
+    updates = []
+    for competency_name, result in competency_results.items():
+        total = result["total"]
+        correct = result["correct"]
+        if total == 0:
+            continue
+
+        percentage = round((correct / total) * 100, 2)
+        new_level = percentage_to_level(percentage)
+        competency = competency_by_name.get(competency_name.lower())
+        if not competency:
+            continue
+
+        row = existing_by_competency.get(competency.id)
+        if row:
+            target_level = row.target_level
+            row.current_level = new_level
+            row.gap = compute_gap(new_level, target_level)
+        else:
+            target_level = 3
+            row = UserCompetency(
+                user_id=user.id,
+                competency_id=competency.id,
+                current_level=new_level,
+                target_level=target_level,
+                gap=compute_gap(new_level, target_level),
+            )
+            db.add(row)
+
+        updates.append(
+            {
+                "competency": competency.name,
+                "score_percentage": percentage,
+                "current_level": new_level,
+                "target_level": target_level,
+                "gap": compute_gap(new_level, target_level),
+            }
+        )
+
+    await db.commit()
+    return updates
 
 
 async def _resolve_job_role(db: AsyncSession, name: str | None) -> JobRole | None:
