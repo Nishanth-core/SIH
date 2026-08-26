@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
 
     cohere_api_key: str | None = None
+    cohere_embed_model: str = "embed-english-v3.0"
+    cohere_chat_model: str = "command-r-plus"
+    upload_dir: str = "uploads"
 
     cors_origins: str = "http://localhost:3000,http://localhost:5173"
     database_ssl_verify: bool = True
@@ -27,6 +30,10 @@ class Settings(BaseSettings):
         case_sensitive=False,
         extra="ignore",
     )
+
+    @property
+    def UPLOAD_DIR(self) -> str:
+        return self.upload_dir
 
     @property
     def cors_origin_list(self) -> list[str]:

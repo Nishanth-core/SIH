@@ -1,0 +1,55 @@
+class IGOTMockClient:
+    async def get_courses(self, page: int = 1, limit: int = 100):
+        courses = [
+            {
+                "id": "igot-python-001",
+                "title": "Python for Official Statistics",
+                "description": "Learn Python programming, data manipulation, statistical analysis and automation for official statistics.",
+                "language": "English",
+                "difficulty": "intermediate",
+                "url": "https://igot.gov.in/",
+                "duration_hours": 12,
+                "competencies": ["Python", "Data Analysis"],
+            },
+            {
+                "id": "igot-sql-001",
+                "title": "SQL and Database Management",
+                "description": "Learn SQL querying, relational databases, data extraction and data management for statistical systems.",
+                "language": "English",
+                "difficulty": "beginner",
+                "url": "https://igot.gov.in/",
+                "duration_hours": 8,
+                "competencies": ["SQL", "Database Management"],
+            },
+            {
+                "id": "igot-ai-001",
+                "title": "Artificial Intelligence Fundamentals",
+                "description": "Introduction to artificial intelligence, machine learning, responsible AI and applications in government.",
+                "language": "English",
+                "difficulty": "beginner",
+                "url": "https://igot.gov.in/",
+                "duration_hours": 10,
+                "competencies": ["AI/ML"],
+            },
+            {
+                "id": "igot-gis-001",
+                "title": "GIS for Statistical Data",
+                "description": "Learn geographic information systems, spatial analysis and visualization for statistical data.",
+                "language": "English",
+                "difficulty": "intermediate",
+                "url": "https://igot.gov.in/",
+                "duration_hours": 10,
+                "competencies": ["GIS", "Data Visualization"],
+            },
+            {
+                "id": "igot-cyber-001",
+                "title": "Cybersecurity and Data Privacy",
+                "description": "Understand cybersecurity, data privacy, secure information handling and government digital security practices.",
+                "language": "English",
+                "difficulty": "beginner",
+                "url": "https://igot.gov.in/",
+                "duration_hours": 6,
+                "competencies": ["Cybersecurity", "Data Privacy"],
+            },
+        ]
+        return {"courses": courses, "page": page, "limit": limit, "total": len(courses)}

@@ -8,11 +8,15 @@ from app.core.config import settings
 from app.core.database import AsyncSessionLocal
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging
+from app.routes.assessments import router as assessments_router
 from app.routes.auth import router as auth_router
 from app.routes.competency import router as competency_router
 from app.routes.courses import router as courses_router
+from app.routes.documents import router as documents_router
 from app.routes.enrollments import router as enrollments_router
 from app.routes.health import router as health_router
+from app.routes.igot import router as igot_router
+from app.routes.recommendations import router as recommendations_router
 from app.routes.users import router as users_router
 from app.services.seed import seed_competency_framework, seed_course_catalogue
 
@@ -59,7 +63,11 @@ app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(competency_router, prefix="/api/v1")
 app.include_router(courses_router, prefix="/api/v1")
+app.include_router(documents_router, prefix="/api/v1")
 app.include_router(enrollments_router, prefix="/api/v1")
+app.include_router(assessments_router, prefix="/api/v1")
+app.include_router(igot_router, prefix="/api/v1")
+app.include_router(recommendations_router, prefix="/api/v1")
 
 
 @app.get("/api/v1")

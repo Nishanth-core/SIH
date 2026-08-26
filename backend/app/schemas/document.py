@@ -1,10 +1,11 @@
 from datetime import datetime
+from uuid import UUID
 
 from pydantic import BaseModel
 
 
 class DocumentPublic(BaseModel):
-    id: str
+    id: UUID
     filename: str
     file_type: str
     created_at: datetime | None = None

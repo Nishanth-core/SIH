@@ -19,6 +19,22 @@ class CourseCreate(BaseModel):
     thumbnail_url: str | None = None
 
 
+class CoursePublic(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    external_id: str | None = None
+    title: str
+    description: str | None = None
+    provider: str
+    url: str | None = None
+    difficulty: str = "beginner"
+    duration_hours: float | None = None
+    category: str = "General"
+    tags: list[str] = Field(default_factory=list)
+    competencies: list[str] = Field(default_factory=list)
+
+
 class CourseCompetencyOut(BaseModel):
     competency_id: uuid.UUID
     competency: str
@@ -44,6 +60,17 @@ class CourseResponse(BaseModel):
     thumbnail_url: str | None
     is_active: bool
     competencies: list[CourseCompetencyOut] = []
+
+
+class RecommendationItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    course: CoursePublic
+    match_score: float
+    reason: str
+    competency_gap: float
+    priority: str
+    matched_gaps: list[str] = Field(default_factory=list)
 
 
 class CourseCompetencyCreate(BaseModel):
